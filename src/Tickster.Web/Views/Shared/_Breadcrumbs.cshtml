@@ -1,0 +1,23 @@
+@* 
+    Usage: Pass ViewData["Breadcrumbs"] as a List<(string Label, string? Url)>
+    The last item is rendered as active (no link).
+*@
+@if (ViewData["Breadcrumbs"] is List<(string Label, string? Url)> breadcrumbs && breadcrumbs.Count > 0)
+{
+    <nav aria-label="breadcrumb" class="breadcrumb-tickster">
+        <ol class="breadcrumb mb-0">
+            @for (var i = 0; i < breadcrumbs.Count; i++)
+            {
+                var crumb = breadcrumbs[i];
+                if (i == breadcrumbs.Count - 1)
+                {
+                    <li class="breadcrumb-item active" aria-current="page">@crumb.Label</li>
+                }
+                else
+                {
+                    <li class="breadcrumb-item"><a href="@crumb.Url">@crumb.Label</a></li>
+                }
+            }
+        </ol>
+    </nav>
+}

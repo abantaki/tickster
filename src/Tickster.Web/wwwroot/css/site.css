@@ -1,0 +1,445 @@
+/* ============================================
+   Tickster Design System — Design Tokens
+   ============================================ */
+
+:root {
+  /* --- Brand Colors --- */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-light: #e0e7ff;
+  --color-accent: #0ea5e9;
+  --color-accent-hover: #0284c7;
+
+  /* --- Semantic Colors --- */
+  --color-success: #16a34a;
+  --color-success-light: #dcfce7;
+  --color-warning: #d97706;
+  --color-warning-light: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-light: #fee2e2;
+  --color-info: #0891b2;
+  --color-info-light: #cffafe;
+
+  /* --- Neutrals --- */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-light: #94a3b8;
+
+  /* --- Status Tokens --- */
+  --status-open: #3b82f6;
+  --status-open-bg: #dbeafe;
+  --status-inprogress: #f59e0b;
+  --status-inprogress-bg: #fef3c7;
+  --status-resolved: #16a34a;
+  --status-resolved-bg: #dcfce7;
+  --status-closed: #6b7280;
+  --status-closed-bg: #f3f4f6;
+
+  /* --- Priority Tokens --- */
+  --priority-critical: #dc2626;
+  --priority-critical-bg: #fee2e2;
+  --priority-high: #ea580c;
+  --priority-high-bg: #ffedd5;
+  --priority-medium: #d97706;
+  --priority-medium-bg: #fef3c7;
+  --priority-low: #16a34a;
+  --priority-low-bg: #dcfce7;
+
+  /* --- Spacing & Shape --- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* --- Typography --- */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* --- Bootstrap 5.3 Overrides --- */
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-border-radius: var(--radius-md);
+  --bs-border-color: var(--color-border);
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-primary-hover);
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ============================================
+   Focus States
+   ============================================ */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--color-primary);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #fff;
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background-color: var(--color-surface);
+}
+
+.card-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+}
+
+/* ============================================
+   Status Badges
+   ============================================ */
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.badge-status-open {
+  color: var(--status-open);
+  background-color: var(--status-open-bg);
+}
+
+.badge-status-inprogress {
+  color: var(--status-inprogress);
+  background-color: var(--status-inprogress-bg);
+}
+
+.badge-status-resolved {
+  color: var(--status-resolved);
+  background-color: var(--status-resolved-bg);
+}
+
+.badge-status-closed {
+  color: var(--status-closed);
+  background-color: var(--status-closed-bg);
+}
+
+/* Status badge dot indicator */
+.badge-status::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* ============================================
+   Priority Pills
+   ============================================ */
+
+.badge-priority {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-priority-critical {
+  color: var(--priority-critical);
+  background-color: var(--priority-critical-bg);
+}
+
+.badge-priority-high {
+  color: var(--priority-high);
+  background-color: var(--priority-high-bg);
+}
+
+.badge-priority-medium {
+  color: var(--priority-medium);
+  background-color: var(--priority-medium-bg);
+}
+
+.badge-priority-low {
+  color: var(--priority-low);
+  background-color: var(--priority-low-bg);
+}
+
+/* ============================================
+   Flash Messages
+   ============================================ */
+
+.flash-message {
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  animation: flash-slide-in 0.3s ease-out;
+}
+
+.flash-success {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.flash-error {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+@keyframes flash-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Navbar
+   ============================================ */
+
+.navbar-tickster {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar-tickster .navbar-brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  letter-spacing: -0.025em;
+}
+
+.navbar-tickster .navbar-brand:hover {
+  color: var(--color-primary-hover);
+}
+
+.navbar-tickster .nav-link {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.navbar-tickster .nav-link:hover,
+.navbar-tickster .nav-link.active {
+  color: var(--color-primary);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer-tickster {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  line-height: 60px;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   Stat Cards (Admin Dashboard)
+   ============================================ */
+
+.stat-card {
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.stat-card .stat-label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ============================================
+   Breadcrumbs
+   ============================================ */
+
+.breadcrumb-tickster {
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.breadcrumb-tickster .breadcrumb-item a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.breadcrumb-tickster .breadcrumb-item a:hover {
+  color: var(--color-primary);
+}
+
+.breadcrumb-tickster .breadcrumb-item.active {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+
+.table-tickster {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-tickster thead th {
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.table-tickster tbody td {
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-tickster tbody tr:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* ============================================
+   Form Floating Labels
+   ============================================ */
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ============================================
+   Utilities
+   ============================================ */
+
+.text-primary-custom {
+  color: var(--color-primary);
+}
+
+.bg-primary-light {
+  background-color: var(--color-primary-light);
+}

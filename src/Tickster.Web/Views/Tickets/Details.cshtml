@@ -1,0 +1,119 @@
+@model Tickster.Web.ViewModels.TicketDetailsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["Breadcrumbs"] = new List<(string Label, string? Url)>
+    {
+        ("Home", Url.Action("Index", "Home")),
+        ("My Tickets", Url.Action("Index", "Tickets")),
+        (Model.Title, null)
+    };
+}
+
+<partial name="_Breadcrumbs" />
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">@Model.Title</h4>
+                @if (Model.CanEdit)
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                }
+            </div>
+            <div class="card-body">
+                <p style="white-space: pre-wrap;">@Model.Description</p>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Comments (@Model.Comments.Count())</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.Comments.Any())
+                {
+                    <p class="text-muted mb-0">No comments yet.</p>
+                }
+                else
+                {
+                    @foreach (var comment in Model.Comments)
+                    {
+                        <div class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold">
+                                    @comment.AuthorName
+                                    @if (comment.IsAdmin)
+                                    {
+                                        <span class="badge bg-primary ms-1" style="font-size: 0.65rem;">Admin</span>
+                                    }
+                                </span>
+                                <small class="text-muted">@comment.CreatedAt.ToString("MMM dd, yyyy HH:mm")</small>
+                            </div>
+                            <p class="mb-0" style="white-space: pre-wrap;">@comment.Content</p>
+                        </div>
+                    }
+                }
+
+                <hr />
+
+                <form asp-controller="Comments" asp-action="Create" method="post">
+                    <input type="hidden" name="TicketId" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label for="Content" class="form-label fw-semibold">Add a comment</label>
+                        <textarea name="Content" id="Content" class="form-control" rows="3" placeholder="Write your comment..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Details</h5>
+            </div>
+            <div class="card-body">
+                <dl class="mb-0">
+                    <dt class="text-muted">Status</dt>
+                    <dd>
+                        <span class="badge-status badge-status-@Model.Status.ToString().ToLower()">
+                            @Model.Status
+                        </span>
+                    </dd>
+
+                    <dt class="text-muted">Priority</dt>
+                    <dd>
+                        <span class="badge-priority badge-priority-@Model.Priority.ToString().ToLower()">
+                            @Model.Priority
+                        </span>
+                    </dd>
+
+                    <dt class="text-muted">Category</dt>
+                    <dd>@Model.Category</dd>
+
+                    <dt class="text-muted">Created by</dt>
+                    <dd>@Model.CreatorName</dd>
+
+                    <dt class="text-muted">Assigned to</dt>
+                    <dd>@(Model.AssignedAdminName ?? "Unassigned")</dd>
+
+                    <dt class="text-muted">Created</dt>
+                    <dd>@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</dd>
+
+                    @if (Model.UpdatedAt.HasValue)
+                    {
+                        <dt class="text-muted">Last updated</dt>
+                        <dd>@Model.UpdatedAt.Value.ToString("MMM dd, yyyy HH:mm")</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

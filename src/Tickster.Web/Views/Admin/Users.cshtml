@@ -1,0 +1,63 @@
+@model Tickster.Web.ViewModels.AdminUserListViewModel
+@{
+    ViewData["Title"] = "User Management";
+    ViewData["Breadcrumbs"] = new List<(string Label, string? Url)>
+    {
+        ("Admin", Url.Action("Dashboard", "Admin")),
+        ("Users", null)
+    };
+}
+
+<partial name="_Breadcrumbs" />
+
+<h1 class="mb-4">User Management</h1>
+
+<div class="table-responsive">
+    <table class="table table-tickster">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Tickets</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td class="fw-semibold">@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.Role == "Admin")
+                        {
+                            <span class="badge bg-primary">Admin</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">User</span>
+                        }
+                    </td>
+                    <td>@user.TicketCount</td>
+                    <td>
+                        @if (user.Role == "User")
+                        {
+                            <form asp-action="PromoteToAdmin" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Promote</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="DemoteToUser" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Demote</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,104 @@
+@model Tickster.Web.ViewModels.AdminTicketListViewModel
+@{
+    ViewData["Title"] = "All Tickets";
+    ViewData["Breadcrumbs"] = new List<(string Label, string? Url)>
+    {
+        ("Admin", Url.Action("Dashboard", "Admin")),
+        ("All Tickets", null)
+    };
+}
+
+<partial name="_Breadcrumbs" />
+
+<h1 class="mb-4">All Tickets</h1>
+
+<form method="get" class="card mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Statuses</option>
+                    @foreach (var s in Enum.GetValues<Tickster.Core.Enums.TicketStatus>())
+                    {
+                        <option value="@s" selected="@(Model.FilterStatus == s)">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Priority</label>
+                <select name="priority" class="form-select">
+                    <option value="">All Priorities</option>
+                    @foreach (var p in Enum.GetValues<Tickster.Core.Enums.TicketPriority>())
+                    {
+                        <option value="@p" selected="@(Model.FilterPriority == p)">@p</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Assignee</label>
+                <select name="assignee" class="form-select">
+                    <option value="">All</option>
+                    <option value="me" selected="@(Model.FilterAssignee == "me")">Assigned to me</option>
+                    <option value="unassigned" selected="@(Model.FilterAssignee == "unassigned")">Unassigned</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Tickets.Any())
+{
+    <p class="text-muted">No tickets match the selected filters.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-tickster">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Creator</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Assigned</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td>@ticket.Id</td>
+                        <td>
+                            <a asp-action="TicketDetails" asp-route-id="@ticket.Id" class="fw-semibold text-decoration-none">
+                                @ticket.Title
+                            </a>
+                        </td>
+                        <td>@ticket.CreatorName</td>
+                        <td>
+                            <span class="badge-priority badge-priority-@ticket.Priority.ToString().ToLower()">
+                                @ticket.Priority
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-status badge-status-@ticket.Status.ToString().ToLower()">
+                                @ticket.Status
+                            </span>
+                        </td>
+                        <td>@(ticket.AssignedAdminName ?? "—")</td>
+                        <td>@ticket.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            <a asp-action="TicketDetails" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-primary">Manage</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

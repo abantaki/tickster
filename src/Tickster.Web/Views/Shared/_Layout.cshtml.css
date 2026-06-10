@@ -1,0 +1,7 @@
+﻿/* Scoped styles for _Layout — all colors reference design tokens */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}

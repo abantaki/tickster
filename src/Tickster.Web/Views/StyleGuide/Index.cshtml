@@ -1,0 +1,259 @@
+@{
+    ViewData["Title"] = "Style Guide";
+    ViewData["Breadcrumbs"] = new List<(string Label, string? Url)>
+    {
+        ("Home", Url.Action("Index", "Home")),
+        ("Style Guide", null)
+    };
+}
+
+<partial name="_Breadcrumbs" />
+
+<h1 class="mb-4">Tickster Design System</h1>
+<p class="text-muted mb-5">Living reference of all design tokens, components, and patterns used across the application.</p>
+
+@* ───── Color Palette ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Color Palette</h2>
+
+    <h5 class="mt-4">Brand</h5>
+    <div class="d-flex flex-wrap gap-3 mb-3">
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-primary);" class="mb-1"></div>
+            <small class="text-muted">Primary</small>
+        </div>
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-primary-hover);" class="mb-1"></div>
+            <small class="text-muted">Primary Hover</small>
+        </div>
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-primary-light);border:1px solid var(--color-border);" class="mb-1"></div>
+            <small class="text-muted">Primary Light</small>
+        </div>
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-accent);" class="mb-1"></div>
+            <small class="text-muted">Accent</small>
+        </div>
+    </div>
+
+    <h5 class="mt-4">Semantic</h5>
+    <div class="d-flex flex-wrap gap-3 mb-3">
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-success);" class="mb-1"></div>
+            <small class="text-muted">Success</small>
+        </div>
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-warning);" class="mb-1"></div>
+            <small class="text-muted">Warning</small>
+        </div>
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-danger);" class="mb-1"></div>
+            <small class="text-muted">Danger</small>
+        </div>
+        <div class="text-center">
+            <div style="width:80px;height:80px;border-radius:var(--radius-md);background-color:var(--color-info);" class="mb-1"></div>
+            <small class="text-muted">Info</small>
+        </div>
+    </div>
+</section>
+
+@* ───── Status Badges ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Status Badges</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge-status badge-status-open">Open</span>
+        <span class="badge-status badge-status-inprogress">In Progress</span>
+        <span class="badge-status badge-status-resolved">Resolved</span>
+        <span class="badge-status badge-status-closed">Closed</span>
+    </div>
+</section>
+
+@* ───── Priority Pills ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Priority Pills</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <span class="badge-priority badge-priority-critical">Critical</span>
+        <span class="badge-priority badge-priority-high">High</span>
+        <span class="badge-priority badge-priority-medium">Medium</span>
+        <span class="badge-priority badge-priority-low">Low</span>
+    </div>
+</section>
+
+@* ───── Buttons ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Buttons</h2>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-outline-primary">Outline Primary</button>
+        <button class="btn btn-accent">Accent</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-secondary">Secondary</button>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+</section>
+
+@* ───── Cards ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Cards</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Card Header</div>
+                <div class="card-body">
+                    <h5 class="card-title">Card Title</h5>
+                    <p class="card-text text-muted">Some example text to demonstrate the card component with design tokens.</p>
+                    <a href="#" class="btn btn-primary btn-sm">Action</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-value text-primary-custom">42</div>
+                <div class="stat-label">Open Tickets</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--color-success);">18</div>
+                <div class="stat-label">Resolved This Week</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ───── Flash Messages ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Flash Messages</h2>
+    <div class="flash-message flash-success" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        This is a success flash message.
+    </div>
+    <div class="flash-message flash-error" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        This is an error flash message.
+    </div>
+</section>
+
+@* ───── Table ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Table</h2>
+    <table class="table table-tickster">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#1001</td>
+                <td>Login page not rendering correctly</td>
+                <td><span class="badge-status badge-status-open">Open</span></td>
+                <td><span class="badge-priority badge-priority-high">High</span></td>
+                <td>2026-03-27</td>
+            </tr>
+            <tr>
+                <td>#1002</td>
+                <td>Add dark mode support</td>
+                <td><span class="badge-status badge-status-inprogress">In Progress</span></td>
+                <td><span class="badge-priority badge-priority-medium">Medium</span></td>
+                <td>2026-03-26</td>
+            </tr>
+            <tr>
+                <td>#1003</td>
+                <td>Database backup automation</td>
+                <td><span class="badge-status badge-status-resolved">Resolved</span></td>
+                <td><span class="badge-priority badge-priority-low">Low</span></td>
+                <td>2026-03-25</td>
+            </tr>
+            <tr>
+                <td>#1004</td>
+                <td>Critical security vulnerability</td>
+                <td><span class="badge-status badge-status-closed">Closed</span></td>
+                <td><span class="badge-priority badge-priority-critical">Critical</span></td>
+                <td>2026-03-24</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+@* ───── Form Elements ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Form Elements</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Text Input</label>
+                        <input type="text" class="form-control" placeholder="Enter text..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select</label>
+                        <select class="form-select">
+                            <option selected>Choose an option…</option>
+                            <option>Bug</option>
+                            <option>Feature Request</option>
+                            <option>Question</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Textarea</label>
+                        <textarea class="form-control" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="sampleCheck" />
+                        <label class="form-check-label" for="sampleCheck">I agree to the terms</label>
+                    </div>
+                    <button class="btn btn-primary">Submit</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <p class="mb-2"><strong>Validation states:</strong></p>
+                    <div class="mb-3">
+                        <label class="form-label">Valid input</label>
+                        <input type="text" class="form-control is-valid" value="Good value" />
+                        <div class="valid-feedback">Looks good!</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Invalid input</label>
+                        <input type="text" class="form-control is-invalid" value="" />
+                        <div class="invalid-feedback">This field is required.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ───── Typography ───── *@
+<section class="mb-5">
+    <h2 class="mb-3">Typography</h2>
+    <div class="card">
+        <div class="card-body">
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+            <hr />
+            <p>Regular body text. The quick brown fox jumps over the lazy dog.</p>
+            <p class="text-muted">Muted text for secondary information.</p>
+            <p><strong>Bold text</strong> and <em>italic text</em> and <code>inline code</code>.</p>
+        </div>
+    </div>
+</section>

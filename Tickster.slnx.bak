@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tickster.Core/Tickster.Core.csproj" />
+    <Project Path="src/Tickster.Web/Tickster.Web.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,124 @@
+@model Tickster.Web.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Breadcrumbs"] = new List<(string Label, string? Url)>
+    {
+        ("Admin", null),
+        ("Dashboard", null)
+    };
+}
+
+<partial name="_Breadcrumbs" />
+
+<h1 class="mb-4">Dashboard</h1>
+
+<!-- Status Overview -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--status-open);">@Model.OpenTickets</div>
+            <div class="stat-label">Open</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--status-inprogress);">@Model.InProgressTickets</div>
+            <div class="stat-label">In Progress</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--status-resolved);">@Model.ResolvedTickets</div>
+            <div class="stat-label">Resolved</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--status-closed);">@Model.ClosedTickets</div>
+            <div class="stat-label">Closed</div>
+        </div>
+    </div>
+</div>
+
+<!-- Priority Overview -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--priority-critical);">@Model.CriticalTickets</div>
+            <div class="stat-label">Critical</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--priority-high);">@Model.HighTickets</div>
+            <div class="stat-label">High</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--priority-medium);">@Model.MediumTickets</div>
+            <div class="stat-label">Medium</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-value" style="color: var(--priority-low);">@Model.LowTickets</div>
+            <div class="stat-label">Low</div>
+        </div>
+    </div>
+</div>
+
+<!-- Total -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Recent Tickets <span class="text-muted fw-normal" style="font-size: 0.875rem;">(@Model.TotalTickets total)</span></h4>
+    <a asp-action="Tickets" class="btn btn-outline-primary btn-sm">View All</a>
+</div>
+
+@if (!Model.RecentTickets.Any())
+{
+    <p class="text-muted">No tickets yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-tickster">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.RecentTickets)
+                {
+                    <tr>
+                        <td>@ticket.Id</td>
+                        <td>
+                            <a asp-action="TicketDetails" asp-route-id="@ticket.Id" class="fw-semibold text-decoration-none">
+                                @ticket.Title
+                            </a>
+                        </td>
+                        <td>
+                            <span class="badge-priority badge-priority-@ticket.Priority.ToString().ToLower()">
+                                @ticket.Priority
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-status badge-status-@ticket.Status.ToString().ToLower()">
+                                @ticket.Status
+                            </span>
+                        </td>
+                        <td>@ticket.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            <a asp-action="TicketDetails" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-primary">Manage</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

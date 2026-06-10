@@ -1,0 +1,103 @@
+@model Tickster.Web.ViewModels.TicketListViewModel
+@{
+    ViewData["Title"] = "My Tickets";
+    ViewData["Breadcrumbs"] = new List<(string Label, string? Url)>
+    {
+        ("Home", Url.Action("Index", "Home")),
+        ("My Tickets", null)
+    };
+}
+
+<partial name="_Breadcrumbs" />
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>My Tickets</h1>
+    <a asp-action="Create" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Ticket
+    </a>
+</div>
+
+<form method="get" class="card mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Statuses</option>
+                    @foreach (var s in Enum.GetValues<Tickster.Core.Enums.TicketStatus>())
+                    {
+                        <option value="@s" selected="@(Model.FilterStatus == s)">@s</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Priority</label>
+                <select name="priority" class="form-select">
+                    <option value="">All Priorities</option>
+                    @foreach (var p in Enum.GetValues<Tickster.Core.Enums.TicketPriority>())
+                    {
+                        <option value="@p" selected="@(Model.FilterPriority == p)">@p</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Tickets.Any())
+{
+    <div class="text-center py-5">
+        <p class="text-muted mb-3">No tickets found. Create your first ticket to get started.</p>
+        <a asp-action="Create" class="btn btn-primary">Create Ticket</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-tickster">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model.Tickets)
+                {
+                    <tr>
+                        <td>@ticket.Id</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@ticket.Id" class="fw-semibold text-decoration-none">
+                                @ticket.Title
+                            </a>
+                        </td>
+                        <td>@ticket.Category</td>
+                        <td>
+                            <span class="badge-priority badge-priority-@ticket.Priority.ToString().ToLower()">
+                                @ticket.Priority
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-status badge-status-@ticket.Status.ToString().ToLower()">
+                                @ticket.Status
+                            </span>
+                        </td>
+                        <td>@ticket.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-sm btn-outline-primary">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
